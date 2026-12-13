@@ -21,6 +21,9 @@ export default function Navbar() {
       </nav>
 
       <div className="flex items-center gap-2">
+        <Link href="/events" className="flex h-11 items-center px-3 font-semibold md:hidden">
+          Discover
+        </Link>
         <button
           type="button"
           className="hidden h-11 items-center gap-2 rounded-full px-3 font-semibold hover:bg-white sm:flex"

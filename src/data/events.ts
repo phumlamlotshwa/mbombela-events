@@ -12,6 +12,8 @@ export type Event = {
   venue: string;
   city: string;
   price: number;
+  capacity: number;
+  ticketsLeft: number;
   image?: string;
   description?: string;
 };
@@ -26,6 +28,8 @@ export const featuredEvent: Event = {
   venue: "Zoo Lake",
   city: "Johannesburg",
   price: 350,
+  capacity: 3000,
+  ticketsLeft: 620,
   description:
     "Live DJs, food trucks and a midnight countdown by the water. Bring a blanket and your crew.",
 };
@@ -41,6 +45,8 @@ export const popularEvents: Event[] = [
     venue: "Ticketpro Dome",
     city: "Johannesburg",
     price: 450,
+    capacity: 2000,
+    ticketsLeft: 38,
   },
   {
     slug: "urban-food-market",
@@ -52,6 +58,8 @@ export const popularEvents: Event[] = [
     venue: "Melrose Arch",
     city: "Johannesburg",
     price: 0,
+    capacity: 1500,
+    ticketsLeft: 900,
   },
   {
     slug: "gallery-night",
@@ -63,6 +71,8 @@ export const popularEvents: Event[] = [
     venue: "Rosebank",
     city: "Johannesburg",
     price: 80,
+    capacity: 200,
+    ticketsLeft: 74,
   },
   {
     slug: "sunset-picnic",
@@ -74,6 +84,8 @@ export const popularEvents: Event[] = [
     venue: "Durban Botanic Gardens",
     city: "Durban",
     price: 190,
+    capacity: 400,
+    ticketsLeft: 22,
   },
 ];
 
@@ -88,6 +100,8 @@ export const upcomingEvents: Event[] = [
     venue: "Emmarentia Dam",
     city: "Johannesburg",
     price: 0,
+    capacity: 150,
+    ticketsLeft: 150,
   },
   {
     slug: "lowveld-summer-market",
@@ -99,6 +113,8 @@ export const upcomingEvents: Event[] = [
     venue: "Lowveld Botanical Garden",
     city: "Mbombela",
     price: 0,
+    capacity: 800,
+    ticketsLeft: 800,
   },
   {
     slug: "amapiano-sundays",
@@ -110,6 +126,8 @@ export const upcomingEvents: Event[] = [
     venue: "Vilakazi Street",
     city: "Soweto",
     price: 120,
+    capacity: 600,
+    ticketsLeft: 0,
   },
   {
     slug: "jazz-on-the-lawn",
@@ -121,8 +139,66 @@ export const upcomingEvents: Event[] = [
     venue: "Brooklyn",
     city: "Pretoria",
     price: 200,
+    capacity: 350,
+    ticketsLeft: 190,
   },
 ];
+
+export const moreEvents: Event[] = [
+  {
+    slug: "mbombela-night-market",
+    image: pexels(29416189),
+    title: "Mbombela Night Market",
+    category: "Food",
+    date: "2026-12-18",
+    time: "17:00",
+    venue: "Riverside Mall",
+    city: "Mbombela",
+    price: 0,
+    capacity: 1000,
+    ticketsLeft: 1000,
+  },
+  {
+    slug: "rooftop-house-party",
+    image: pexels(1105666),
+    title: "Rooftop House Party",
+    category: "Nightlife",
+    date: "2026-12-26",
+    time: "20:00",
+    venue: "Braamfontein",
+    city: "Johannesburg",
+    price: 180,
+    capacity: 250,
+    ticketsLeft: 0,
+  },
+  {
+    slug: "sundowner-sessions",
+    image: pexels(1763068),
+    title: "Sundowner Sessions",
+    category: "Music",
+    date: "2027-01-09",
+    time: "17:30",
+    venue: "V&A Waterfront",
+    city: "Cape Town",
+    price: 250,
+    capacity: 800,
+    ticketsLeft: 410,
+  },
+];
+
+export const allEvents: Event[] = [
+  featuredEvent,
+  ...popularEvents,
+  ...upcomingEvents,
+  ...moreEvents,
+];
+
+export function availability(event: Event) {
+  if (event.ticketsLeft === 0) return { label: "Sold out", tone: "soldOut" as const };
+  const fewLeft = event.ticketsLeft <= 50 || event.ticketsLeft / event.capacity <= 0.1;
+  if (fewLeft) return { label: `Only ${event.ticketsLeft} left`, tone: "low" as const };
+  return { label: event.price === 0 ? "" : "Tickets available", tone: "ok" as const };
+}
 
 export const categories = [
   "Music",
