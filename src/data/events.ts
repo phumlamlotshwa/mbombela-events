@@ -1,3 +1,8 @@
+const pexels = (id: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
+
+export const heroImage = pexels(853168);
+
 export type Event = {
   slug: string;
   title: string;
@@ -13,6 +18,7 @@ export type Event = {
 
 export const featuredEvent: Event = {
   slug: "new-years-eve-zoo-lake",
+  image: pexels(33736010),
   title: "New Year's Eve at Zoo Lake",
   category: "Music",
   date: "2026-12-31",
@@ -27,6 +33,7 @@ export const featuredEvent: Event = {
 export const popularEvents: Event[] = [
   {
     slug: "afro-beats-festival",
+    image: pexels(2990835),
     title: "Afro Beats Festival",
     category: "Music",
     date: "2026-12-19",
@@ -37,6 +44,7 @@ export const popularEvents: Event[] = [
   },
   {
     slug: "urban-food-market",
+    image: pexels(2089712),
     title: "The Urban Food Market",
     category: "Food",
     date: "2026-12-20",
@@ -47,6 +55,7 @@ export const popularEvents: Event[] = [
   },
   {
     slug: "gallery-night",
+    image: "https://images.pexels.com/photos/34633/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1600",
     title: "Gallery Night",
     category: "Arts",
     date: "2026-12-17",
@@ -57,6 +66,7 @@ export const popularEvents: Event[] = [
   },
   {
     slug: "sunset-picnic",
+    image: pexels(5490339),
     title: "Sunset Picnic",
     category: "Lifestyle",
     date: "2026-12-26",
@@ -69,17 +79,19 @@ export const popularEvents: Event[] = [
 
 export const upcomingEvents: Event[] = [
   {
-    slug: "comedy-club-night",
-    title: "Comedy Club Night",
-    category: "Comedy",
-    date: "2026-12-18",
-    time: "19:30",
-    venue: "Maboneng",
+    slug: "sunday-drum-circle",
+    image: pexels(33165130),
+    title: "Sunday Drum Circle",
+    category: "Music",
+    date: "2026-12-20",
+    time: "16:00",
+    venue: "Emmarentia Dam",
     city: "Johannesburg",
-    price: 150,
+    price: 0,
   },
   {
     slug: "lowveld-summer-market",
+    image: pexels(3213283),
     title: "Lowveld Summer Market",
     category: "Food",
     date: "2026-12-19",
@@ -90,6 +102,7 @@ export const upcomingEvents: Event[] = [
   },
   {
     slug: "amapiano-sundays",
+    image: pexels(1047443),
     title: "Amapiano Sundays",
     category: "Nightlife",
     date: "2026-12-20",
@@ -100,6 +113,7 @@ export const upcomingEvents: Event[] = [
   },
   {
     slug: "jazz-on-the-lawn",
+    image: pexels(12004626),
     title: "Jazz on the Lawn",
     category: "Music",
     date: "2027-01-02",

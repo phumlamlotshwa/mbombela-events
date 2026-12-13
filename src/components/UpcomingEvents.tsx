@@ -18,7 +18,9 @@ export default function UpcomingEvents() {
     <section className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-5 sm:px-8">
       <SectionHeading title="Coming Up" href="/events?sort=date" />
       <ul className="grid gap-4 lg:grid-cols-2">
-        {upcomingEvents.map((event) => {
+        {[...upcomingEvents]
+          .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+          .map((event) => {
           const { weekday, day, month } = dayParts(event.date);
           return (
             <li key={event.slug} className="min-w-0">

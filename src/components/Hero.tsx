@@ -1,3 +1,4 @@
+import { heroImage } from "@/data/events";
 import EventImage from "./EventImage";
 import SearchBar from "./SearchBar";
 
@@ -17,7 +18,8 @@ export default function Hero() {
       </div>
 
       <EventImage
-        alt="People dancing at an outdoor concert at sunset"
+        src={heroImage}
+        alt="Friends celebrating outdoors at sunset"
         sizes="(min-width: 1024px) 50vw, 100vw"
         eager
         className="aspect-[4/3] rounded-3xl lg:aspect-auto lg:h-[480px] lg:rounded-tl-none lg:[clip-path:polygon(20%_0,100%_0,100%_100%,0_100%)]"
