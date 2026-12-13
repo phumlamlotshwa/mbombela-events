@@ -86,7 +86,7 @@ function ResultsSkeleton() {
     <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
       {Array.from({ length: 8 }, (_, i) => (
         <div key={i} className="flex flex-col gap-3.5">
-          <div className="aspect-[4/3] animate-pulse rounded-2xl bg-sand" />
+          <div className="aspect-4/3 animate-pulse rounded-2xl bg-sand" />
           <div className="h-5 w-2/3 rounded bg-sand" />
           <div className="h-4 w-1/2 rounded bg-sand" />
         </div>
