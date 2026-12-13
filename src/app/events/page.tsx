@@ -5,7 +5,8 @@ import DiscoverFilters from "@/components/DiscoverFilters";
 import EventCard from "@/components/EventCard";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { eventCategories, eventLocations, findEvents, readFilters } from "@/lib/discover";
+import { filterOptions, findEvents, readFilters } from "@/lib/discover";
+import { getUpcomingEvents } from "@/lib/queries/events";
 
 export const metadata: Metadata = {
   title: "Discover events | Plato",
@@ -42,17 +43,19 @@ async function Results({
 }: {
   params: Record<string, string | string[] | undefined>;
 }) {
+  const { events: upcoming } = await getUpcomingEvents();
   // Events are filtered against today's date, so this part runs on every request.
   await io();
-  const filters = readFilters(params);
-  const events = findEvents(filters);
+  const options = filterOptions(upcoming);
+  const filters = readFilters(params, options);
+  const events = findEvents(upcoming, filters);
 
   return (
     <>
       <DiscoverFilters
         filters={filters}
-        categories={eventCategories}
-        locations={eventLocations}
+        categories={options.categories}
+        locations={options.locations}
       />
 
       <section aria-live="polite" className="flex flex-col gap-6">
@@ -86,7 +89,7 @@ function ResultsSkeleton() {
     <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
       {Array.from({ length: 8 }, (_, i) => (
         <div key={i} className="flex flex-col gap-3.5">
-          <div className="aspect-4/3 animate-pulse rounded-2xl bg-sand" />
+          <div className="aspect-[4/3] animate-pulse rounded-2xl bg-sand" />
           <div className="h-5 w-2/3 rounded bg-sand" />
           <div className="h-4 w-1/2 rounded bg-sand" />
         </div>

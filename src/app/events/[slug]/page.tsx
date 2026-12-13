@@ -6,26 +6,20 @@ import EventImage from "@/components/EventImage";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import TicketSelector from "@/components/TicketSelector";
-import { allEvents } from "@/data/events";
-import { getEventDetails } from "@/data/eventDetails";
+import { getEventPage, getPublishedEventSlugs } from "@/lib/queries/events";
 
-export function generateStaticParams() {
-  return allEvents.map((event) => ({ slug: event.slug }));
-}
-
-function findEvent(slug: string) {
-  const event = allEvents.find((e) => e.slug === slug);
-  const details = getEventDetails(slug);
-  return event && details ? { event, details } : null;
+export async function generateStaticParams() {
+  const slugs = await getPublishedEventSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/events/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const found = findEvent(slug);
-  if (!found) return {};
+  const page = await getEventPage(slug);
+  if (!page) return {};
   return {
-    title: `${found.event.title} | Plato`,
-    description: found.details.about,
+    title: `${page.event.title} | Plato`,
+    description: page.event.description,
   };
 }
 
@@ -40,17 +34,13 @@ function longDate(iso: string) {
 
 export default async function EventPage({ params }: PageProps<"/events/[slug]">) {
   const { slug } = await params;
-  const found = findEvent(slug);
-  if (!found) notFound();
+  const page = await getEventPage(slug);
+  if (!page) notFound();
 
-  const { event, details } = found;
-  const { organiser } = details;
+  const { event, tickets, goodToKnow, organiser, organiserEventCount } = page;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${event.venue}, ${event.city}`,
   )}`;
-  const organiserEventCount = allEvents.filter(
-    (e) => getEventDetails(e.slug)?.organiserId === organiser.id,
-  ).length;
 
   return (
     <>
@@ -66,7 +56,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           alt={event.title}
           sizes="(min-width: 1280px) 1216px, 100vw"
           eager
-          className="aspect-4/3 rounded-3xl sm:aspect-video lg:aspect-21/9"
+          className="aspect-[4/3] rounded-3xl sm:aspect-[16/9] lg:aspect-[21/9]"
         />
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-16 lg:gap-y-12">
@@ -101,17 +91,17 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </header>
 
           <div className="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
-            <TicketSelector eventSlug={event.slug} tickets={details.tickets} />
+            <TicketSelector eventSlug={event.slug} tickets={tickets} />
           </div>
 
           <section aria-labelledby="about-heading" className="flex flex-col gap-4 lg:col-start-1">
             <h2 id="about-heading" className="text-2xl font-extrabold">
               About this event
             </h2>
-            <p className="max-w-2xl text-lg leading-relaxed text-muted">{details.about}</p>
-            {details.goodToKnow.length > 0 && (
+            <p className="max-w-2xl text-lg leading-relaxed text-muted">{event.description}</p>
+            {goodToKnow.length > 0 && (
               <ul className="mt-2 flex flex-col gap-2">
-                {details.goodToKnow.map((item) => (
+                {goodToKnow.map((item) => (
                   <li key={item} className="flex items-center gap-3 font-medium">
                     <Check size={18} strokeWidth={2.4} className="shrink-0 text-accent" aria-hidden="true" />
                     {item}

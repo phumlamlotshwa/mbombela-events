@@ -9,7 +9,7 @@ import {
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
-import { categories } from "@/data/events";
+import { categories } from "@/lib/events";
 
 const icons: Record<(typeof categories)[number], LucideIcon> = {
   Music: Music,

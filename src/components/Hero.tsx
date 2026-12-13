@@ -1,6 +1,9 @@
-import { heroImage } from "@/data/events";
 import EventImage from "./EventImage";
 import SearchBar from "./SearchBar";
+
+// Temporary Pexels photo until we have our own event photography.
+const heroImage =
+  "https://images.pexels.com/photos/853168/pexels-photo-853168.jpeg?auto=compress&cs=tinysrgb&w=1600";
 
 export default function Hero() {
   return (

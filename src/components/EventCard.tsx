@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { availability, type Event, formatDate, formatPrice } from "@/data/events";
+import { availability, type Event, formatDate, formatPrice } from "@/lib/events";
 import EventImage from "./EventImage";
 
 const toneStyles = {

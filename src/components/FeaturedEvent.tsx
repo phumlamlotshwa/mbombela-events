@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
-import { featuredEvent as event, formatDate, formatPrice } from "@/data/events";
+import { type Event, formatDate, formatPrice } from "@/lib/events";
 import EventImage from "./EventImage";
 
-export default function FeaturedEvent() {
+export default function FeaturedEvent({ event }: { event: Event }) {
   return (
     <section className="mx-auto w-full max-w-7xl px-5 sm:px-8">
       <article className="grid overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-[1.2fr_1fr]">

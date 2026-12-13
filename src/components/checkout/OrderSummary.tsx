@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatDate } from "@/data/events";
+import { formatDate } from "@/lib/events";
 import { BOOKING_FEE, type CartLine, formatRand, type OrderEvent, priceLines } from "@/lib/orders";
 import EventImage from "../EventImage";
 

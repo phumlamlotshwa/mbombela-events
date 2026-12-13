@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Lock, Minus, Plus } from "lucide-react";
-import type { TicketType } from "@/data/eventDetails";
+import type { TicketType } from "@/lib/events";
 import { BOOKING_FEE } from "@/lib/orders";
 
 const MAX_PER_ORDER = 10;

@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import OrderSummary from "@/components/checkout/OrderSummary";
 import Navbar from "@/components/Navbar";
-import { readCart } from "@/lib/orders";
+import { readCart } from "@/lib/queries/cart";
 
 export const metadata: Metadata = {
   title: "Checkout | Plato",
@@ -30,8 +30,8 @@ export default function CheckoutPage({ searchParams }: PageProps<"/checkout">) {
   );
 }
 
-function Checkout({ eventSlug, tickets }: { eventSlug?: string; tickets?: string }) {
-  const cart = readCart(eventSlug, tickets);
+async function Checkout({ eventSlug, tickets }: { eventSlug?: string; tickets?: string }) {
+  const cart = await readCart(eventSlug, tickets);
 
   if (!cart.ok) {
     return (

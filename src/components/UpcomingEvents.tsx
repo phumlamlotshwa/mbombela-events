@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { formatPrice, upcomingEvents } from "@/data/events";
+import { type Event, formatPrice } from "@/lib/events";
 import EventImage from "./EventImage";
 import SectionHeading from "./SectionHeading";
 
@@ -13,14 +13,12 @@ function dayParts(iso: string) {
   };
 }
 
-export default function UpcomingEvents() {
+export default function UpcomingEvents({ events }: { events: Event[] }) {
   return (
     <section className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-5 sm:px-8">
       <SectionHeading title="Coming Up" href="/events?sort=date" />
       <ul className="grid gap-4 lg:grid-cols-2">
-        {[...upcomingEvents]
-          .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
-          .map((event) => {
+        {events.map((event) => {
           const { weekday, day, month } = dayParts(event.date);
           return (
             <li key={event.slug} className="min-w-0">

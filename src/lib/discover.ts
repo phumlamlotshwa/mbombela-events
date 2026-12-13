@@ -1,4 +1,4 @@
-import { allEvents, type Event } from "@/data/events";
+import type { Event } from "@/lib/events";
 
 export const dateOptions = [
   { value: "", label: "Any date" },
@@ -16,22 +16,29 @@ export type Filters = {
   date: string;
 };
 
-export const eventCategories = [...new Set(allEvents.map((e) => e.category))].sort();
-export const eventLocations = [...new Set(allEvents.map((e) => e.city))].sort();
+export function filterOptions(events: Event[]) {
+  return {
+    categories: [...new Set(events.map((e) => e.category))].sort(),
+    locations: [...new Set(events.map((e) => e.city))].sort(),
+  };
+}
 
 function pick(value: string | string[] | undefined) {
   return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
 }
 
-export function readFilters(params: Record<string, string | string[] | undefined>): Filters {
+export function readFilters(
+  params: Record<string, string | string[] | undefined>,
+  options: { categories: string[]; locations: string[] },
+): Filters {
   const category = pick(params.category).toLowerCase();
   const location = pick(params.location).toLowerCase();
   const date = pick(params.date);
 
   return {
     q: pick(params.q),
-    category: eventCategories.find((c) => c.toLowerCase() === category) ?? "",
-    location: eventLocations.find((l) => l.toLowerCase() === location) ?? "",
+    category: options.categories.find((c) => c.toLowerCase() === category) ?? "",
+    location: options.locations.find((l) => l.toLowerCase() === location) ?? "",
     date: dateOptions.some((d) => d.value === date) ? date : "",
   };
 }
@@ -73,12 +80,12 @@ function dateRange(option: string, today: string): [string, string] | null {
   }
 }
 
-export function findEvents(filters: Filters): Event[] {
+export function findEvents(events: Event[], filters: Filters): Event[] {
   const today = todayInSA();
   const range = dateRange(filters.date, today);
   const query = filters.q.toLowerCase();
 
-  return allEvents
+  return events
     .filter((e) => e.date >= today)
     .filter((e) => !filters.category || e.category === filters.category)
     .filter((e) => !filters.location || e.city === filters.location)

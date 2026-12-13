@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { CalendarPlus, CheckCircle2, Download, MapPin } from "lucide-react";
-import { formatDate } from "@/data/events";
+import { formatDate } from "@/lib/events";
 import { googleCalendarUrl, icsFile } from "@/lib/calendar";
 import { formatRand, type Order } from "@/lib/orders";
 import { getTestOrder } from "@/lib/payments/simulated";
